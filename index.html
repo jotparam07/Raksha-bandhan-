@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Wish For You!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-color: #FFD700;
+            --text-light: #E0E0E0;
+            --whatsapp-color: #25D366;
+            --reveal-color-1: #667eea;
+            --reveal-color-2: #764ba2;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+        }
+
+        /* Entry Page Styles */
+        #entry-page {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 100; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            background: linear-gradient(135deg, var(--reveal-color-1) 0%, var(--reveal-color-2) 100%);
+            color: white; padding: 20px; box-sizing: border-box;
+            transition: opacity 0.8s ease-out;
+        }
+        #entry-page h1 { font-family: 'Tangerine', cursive; font-size: 4.5em; margin: 0; text-shadow: 2px 2px 8px rgba(0,0,0,0.3); }
+        #entry-page p { font-size: 1.2em; margin-bottom: 40px; text-shadow: 1px 1px 4px rgba(0,0,0,0.2); }
+        #reveal-button { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1.2em; padding: 15px 35px; border-radius: 50px; border: 2px solid white; background: transparent; color: white; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: all 0.3s ease; animation: pulse 2s infinite; }
+        #reveal-button:hover { background: white; color: var(--reveal-color-1); transform: scale(1.05); }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        /* Main Content Styles */
+        #main-content {
+            padding: 3vh 20px 20px; display: none;
+            flex-direction: column; align-items: center;
+            min-height: 100vh; box-sizing: border-box; width: 100%;
+            animation: fadeIn 1s ease-in;
+            /* === ADDED GAP FOR AUTOMATIC SPACING === */
+            gap: 25px; 
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Animation Styles */
+        #animation-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 2s infinite alternate; box-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px var(--accent-color); }
+        @keyframes twinkle { from { opacity: 0; } to { opacity: 1; } }
+        .falling-item { position: absolute; top: -10%; font-size: 1.5em; color: var(--accent-color); user-select: none; text-shadow: 0 0 5px var(--accent-color); animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); opacity: 0; } }
+
+        /* Wishing Card and Form Styles */
+        .container { background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.15); padding: 25px; border-radius: 20px; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); max-width: 380px; width: 100%; text-align: center; z-index: 1; }
+        img { max-width: 220px; border-radius: 15px; margin-bottom: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+        #greeting { font-family: 'Tangerine', cursive; font-size: 4em; font-weight: 700; color: var(--accent-color); margin-bottom: 0; line-height: 1; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+        #sender-info { font-family: 'Poppins', sans-serif; font-size: 1.2em; font-weight: 600; color: var(--text-light); margin-top: 10px; margin-bottom: 5px; min-height: 25px; display: none; }
+        #personal-message-display { font-family: 'Poppins', sans-serif; font-size: 1em; color: #FFD700; margin: 10px 15px 20px; padding: 10px; border: 1px dashed rgba(255, 215, 0, 0.3); border-radius: 10px; font-style: italic; display: none; }
+        .animated-text { animation: glow-dark-mode 1.5s ease-in-out infinite alternate; }
+        @keyframes glow-dark-mode { from { text-shadow: 0 0 5px var(--accent-color), 0 0 10px #fff; } to { text-shadow: 0 0 10px var(--accent-color), 0 0 15px #FFD54F; } }
+        p.instructions { font-size: 1em; color: #ccc; margin-bottom: 20px; }
+        input[type="text"], textarea { width: calc(100% - 24px); padding: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background-color: rgba(255, 255, 255, 0.1); border-radius: 10px; font-size: 0.9em; margin-bottom: 15px; color: white; font-family: 'Poppins', sans-serif; }
+        textarea { resize: vertical; min-height: 60px; }
+        input[type="text"]::placeholder, textarea::placeholder { color: #bbb; }
+        input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 8px rgba(255, 215, 0, 0.5); }
+        button { padding: 12px 25px; font-size: 1em; background-color: var(--whatsapp-color); color: white; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; width: 100%; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2); }
+        
+        /* Ad Container Styles */
+        .ad-container {
+            width: 100%;
+            max-width: 320px;
+            min-height: 50px;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="entry-page">
+        <h1>A Special Raksha Bandhan</h1>
+        <p>message is waiting for you</p>
+        <button id="reveal-button">Click to Reveal</button>
+    </div>
+
+    <div id="main-content">
+        <div id="animation-container"></div>
+        
+        <!-- === TOP AD SLOT === -->
+        <div class="ad-container">
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : '723b8e96ab78e08cad0daafced886973',
+                    'format' : 'iframe',
+                    'height' : 50,
+                    'width' : 320,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/723b8e96ab78e08cad0daafced886973/invoke.js"></script>
+        </div>
+        
+        <div class="container">
+            <h1 id="greeting">Happy Raksha Bandhan</h1>
+            <h2 id="sender-info"></h2>
+            <p id="personal-message-display"></p>
+            <img src="rakhi.gif" alt="Animated Rakhi GIF">
+            <p class="instructions">Apni shubhkamnayein bhejne ke liye niche details bharein.</p>
+            <div class="input-area">
+                <input type="text" id="nameInput" placeholder="Apna naam yahan likhein...">
+                <textarea id="messageInput" placeholder="Apna personal message yahan likhein... (optional)"></textarea>
+                <button id="whatsappShareBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="20" fill="white" style="margin-right: 8px;"><path d="M0 0h24v24H0z" fill="none"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.7.433 3.312 1.227 4.713L2.01 22l5.44-1.795A9.924 9.924 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-13.5c-3.03 0-5.5 2.47-5.5 5.5s2.47 5.5 5.5 5.5 5.5-2.47 5.5-5.5-2.47-5.5-5.5-5.5zm1.5 8h-3v-1h3v1zm0-2h-3v-1h3v1zm0-2h-3v-1h3v1z"/></svg>
+                    Share on WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!-- === BOTTOM AD SLOT === -->
+        <div class="ad-container">
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : '723b8e96ab78e08cad0daafced886973',
+                    'format' : 'iframe',
+                    'height' : 50,
+                    'width' : 320,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/723b8e96ab78e08cad0daafced886973/invoke.js"></script>
+        </div>
+    </div>
+    
+    <audio id="background-music" loop>
+        <source src="rakhi.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // --- ALL JAVASCRIPT LOGIC (No changes needed here) ---
+        const entryPage = document.getElementById('entry-page');
+        const mainContent = document.getElementById('main-content');
+        const revealButton = document.getElementById('reveal-button');
+        const music = document.getElementById('background-music');
+
+        revealButton.addEventListener('click', () => {
+            music.play();
+            entryPage.style.opacity = '0';
+            mainContent.style.display = 'flex';
+            setTimeout(() => {
+                entryPage.style.display = 'none';
+            }, 800);
+        });
+
+        function createAnimations() {
+            const container = document.getElementById('animation-container');
+            if(!container) return;
+            const starCount = 50;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3 + 1;
+                star.style.width = size + 'px'; star.style.height = size + 'px';
+                star.style.top = Math.random() * 100 + '%'; star.style.left = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's'; star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                container.appendChild(star);
+            }
+            const fallingItems = ['✨', '💖', '⭐', '❤️'];
+            const itemCount = 20; 
+            for (let i = 0; i < itemCount; i++) {
+                const item = document.createElement('div');
+                item.className = 'falling-item';
+                item.innerHTML = fallingItems[Math.floor(Math.random() * fallingItems.length)];
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                item.style.animationDelay = Math.random() * 5 + 's';
+                item.style.fontSize = (Math.random() * 1 + 1) + 'em';
+                container.appendChild(item);
+            }
+        }
+
+        window.onload = function() {
+            createAnimations();
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('name');
+            const personalMsg = urlParams.get('msg');
+            const senderInfoElement = document.getElementById('sender-info');
+            const messageDisplayElement = document.getElementById('personal-message-display');
+            if (senderName) {
+                const cleanName = decodeURIComponent(senderName.replace(/\+/g, ' '));
+                senderInfoElement.textContent = `Bheja Hai: ${cleanName}`;
+                senderInfoElement.classList.add('animated-text');
+                senderInfoElement.style.display = 'block';
+            }
+            if (personalMsg) {
+                const cleanMsg = decodeURIComponent(personalMsg.replace(/\+/g, ' '));
+                messageDisplayElement.textContent = `"${cleanMsg}"`;
+                messageDisplayElement.style.display = 'block';
+            }
+        };
+
+        document.getElementById('whatsappShareBtn').addEventListener('click', function() {
+            const name = document.getElementById('nameInput').value.trim();
+            const message = document.getElementById('messageInput').value.trim();
+            if (name === "") {
+                alert("Kripya apna naam zaroor likhein!");
+                return;
+            }
+            const baseUrl = window.location.origin + window.location.pathname;
+            const encodedName = encodeURIComponent(name);
+            const encodedMessage = encodeURIComponent(message);
+            let wishingLink = `${baseUrl}?name=${encodedName}`;
+            if (message) {
+                wishingLink += `&msg=${encodedMessage}`;
+            }
+            const whatsappMessage = `💖 Happy Rakhi! 💖\n${name} ne aapke liye ek special wish bheja hai. Dekhne ke liye neeche link par click karein:\n\n${wishingLink}`;
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(whatsappMessage)}`;
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+
+</body>
+</html>
